@@ -13,17 +13,20 @@ class ProductRequest extends FormRequest
 
     public function rules(): array
     {
-        $product = $this->route('product');
-        $id = $product?->id;
-
         return [
             'category_id' => ['required','exists:categories,id'],
-            'sku' => ['required','string','max:255','unique:products,sku'.($id?','.$id:'')],
-            'name' => ['required','string','max:255'],
-            'buy_price' => ['required','numeric','min:0'],
+            'toping' => ['nullable','string','max:255'],
+
+            // NAMA PRODUK HANYA HURUF DAN SPASI
+            'name' => ['required','string','max:255','regex:/^[A-Za-z\s]+$/'],
+
+            // HARGA HANYA ANGKA
             'sell_price' => ['required','numeric','min:0'],
+
             'stock' => ['required','integer','min:0'],
-            'is_active' => ['sometimes','boolean'],
+
+            // FOTO PRODUK
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:10240'],
         ];
     }
 
@@ -31,10 +34,22 @@ class ProductRequest extends FormRequest
     {
         return [
             'category_id.required' => 'Kategori wajib dipilih.',
-            'sku.required' => 'SKU wajib diisi.',
-            'sku.unique' => 'SKU sudah digunakan.',
+
             'name.required' => 'Nama produk wajib diisi.',
+            'name.regex' => 'Nama produk hanya boleh berisi huruf dan spasi.',
+
+            'sell_price.required' => 'Harga produk wajib diisi.',
+            'sell_price.numeric' => 'Harga produk hanya boleh berisi angka.',
+            'sell_price.min' => 'Harga produk tidak boleh kurang dari 0.',
+
+            'stock.required' => 'Stok wajib diisi.',
+            'stock.integer' => 'Stok hanya boleh berisi angka bulat.',
+            'stock.min' => 'Stok tidak boleh kurang dari 0.',
+
+            // FOTO PRODUK
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus jpg, jpeg, atau png.',
+            'image.max' => 'Ukuran gambar maksimal 2MB.',
         ];
     }
 }
-

@@ -40,16 +40,7 @@ class User extends Authenticatable
         return $this->role === 'owner';
     }
 
-    public function isManager()
-    {
-        return $this->role === 'manager';
-    }
-
-    public function isCashier()
-    {
-        return $this->role === 'cashier';
-    }
-
+    
     public function hasRole($role)
     {
         return $this->role === $role;

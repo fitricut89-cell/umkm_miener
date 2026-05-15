@@ -41,7 +41,7 @@
         @endif
         <!-- Header -->
         <div class="text-center mb-6">
-            <h1 class="text-2xl font-bold text-gray-900">POS UMKM</h1>
+            <h1 class="text-2xl font-bold text-gray-900">MIENER</h1>
             <p class="text-gray-600">Struk Pembayaran</p>
             <div class="mt-2">
                 <p class="text-sm text-gray-500">Kode: {{ $sale->code }}</p>

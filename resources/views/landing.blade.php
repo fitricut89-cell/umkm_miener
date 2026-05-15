@@ -1,42 +1,267 @@
-@extends('layouts.app')
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIENER</title>
 
-@section('title', 'POS UMKM AI')
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-@section('content')
-<div class="min-h-[80vh] flex items-center">
-  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-    <div>
-      <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
-      <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
-        POS UMKM AI – Smart Retail Management for Local Businesses
-      </h1>
-      <p class="mt-6 text-gray-600 text-lg leading-relaxed">
-        Sistem kasir modern dengan dukungan pembayaran digital, analitik real-time,
-        multi-toko, CRM pelanggan, inventori & barcode, promosi, integrasi, dan PWA.
-      </p>
-      <div class="mt-8 flex gap-3">
-        <a href="{{ route('login') }}" class="inline-flex items-center px-5 py-3 rounded-lg bg-indigo-600 text-white shadow hover:bg-indigo-700 transition-all hover:translate-y-0.5">Masuk Aplikasi</a>
-        <a href="#fitur" class="inline-flex items-center px-5 py-3 rounded-lg bg-white text-gray-800 border shadow-sm hover:bg-gray-50 transition-all hover:translate-y-0.5">Lihat Fitur</a>
-      </div>
-    </div>
-    <div class="animate-hero-float">
-      <img src="/images/pos-umkm-hero.svg" alt="POS UMKM AI – Modern illustration" class="w-full h-auto"/>
-    </div>
-  </div>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background:#f7f4f5;
+            overflow-x:hidden;
+        }
+
+        .bg-blur{
+            position:absolute;
+            border-radius:50%;
+            filter:blur(120px);
+            opacity:.4;
+            z-index:1;
+        }
+
+        .bg1{
+            width:320px;
+            height:320px;
+            background:#7c4dff;
+            top:100px;
+            left:60px;
+        }
+
+        .bg2{
+            width:320px;
+            height:320px;
+            background:#ff4da6;
+            bottom:-80px;
+            left:120px;
+        }
+
+        .bg3{
+            width:320px;
+            height:320px;
+            background:#ff8a80;
+            right:80px;
+            top:200px;
+        }
+
+        .modern-landing{
+            min-height:100vh;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .modern-navbar{
+            width:100%;
+            padding:25px 70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:relative;
+            z-index:10;
+        }
+
+        .brand{
+            font-size:32px;
+            font-weight:800;
+            color:#d62839;
+        }
+
+        .nav-menu{
+            display:flex;
+            list-style:none;
+            gap:40px;
+        }
+
+        .nav-menu a{
+            text-decoration:none;
+            color:#4b5563;
+            font-weight:500;
+            transition:.3s;
+        }
+
+        .nav-menu a:hover{
+            color:#d62839;
+        }
+
+        .hero-section{
+            min-height:85vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:0 70px;
+            position:relative;
+            z-index:5;
+        }
+
+        .hero-left{
+            width:100%;
+            text-align:center;
+        }
+
+        .hero-tag{
+            color:#6c63ff;
+            font-weight:700;
+            letter-spacing:3px;
+            margin-bottom:20px;
+            font-size:18px;
+        }
+
+        .hero-left h1{
+            font-size:88px;
+            line-height:1.1;
+            color:#111827;
+            margin-bottom:30px;
+            font-weight:800;
+        }
+
+        .hero-desc{
+            font-size:22px;
+            line-height:1.8;
+            color:#6b7280;
+            margin:auto;
+            margin-bottom:50px;
+            max-width:850px;
+        }
+
+        .hero-buttons{
+            display:flex;
+            gap:20px;
+            justify-content:center;
+        }
+
+        .hero-primary-btn{
+            text-decoration:none;
+            background:linear-gradient(135deg,#6c63ff,#ff4081);
+            color:white;
+            padding:18px 45px;
+            border-radius:40px;
+            font-weight:600;
+            font-size:18px;
+            box-shadow:0 10px 25px rgba(0,0,0,.12);
+        }
+
+        .hero-secondary-btn{
+            text-decoration:none;
+            background:white;
+            color:#111827;
+            border:1px solid #ddd;
+            padding:18px 45px;
+            border-radius:40px;
+            font-weight:600;
+            font-size:18px;
+        }
+
+        @media(max-width:1000px){
+            .hero-left h1{
+                font-size:60px;
+            }
+
+            .hero-desc{
+                font-size:18px;
+            }
+
+            .modern-navbar{
+                padding:20px 30px;
+            }
+
+            .nav-menu{
+                display:none;
+            }
+        }
+
+        @media(max-width:600px){
+            .hero-left h1{
+                font-size:42px;
+            }
+
+            .hero-desc{
+                font-size:16px;
+            }
+
+            .hero-buttons{
+                flex-direction:column;
+                align-items:center;
+            }
+
+            .modern-navbar{
+                padding:20px;
+            }
+
+            .brand{
+                font-size:24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="modern-landing">
+
+    <!-- BACKGROUND -->
+    <div class="bg-blur bg1"></div>
+    <div class="bg-blur bg2"></div>
+    <div class="bg-blur bg3"></div>
+
+    <!-- NAVBAR -->
+    <nav class="modern-navbar">
+
+        <div class="brand">
+            MIENER
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-section">
+
+        <div class="hero-left">
+
+            <p class="hero-tag">
+                MURAH, CEPAT & ENAK
+            </p>
+
+            <h1>
+                Beli Makanan ,
+                <br>
+                Langsung di MIENER.
+            </h1>
+
+            <p class="hero-desc">
+                Temukan Makanan Mie dengan Rasa yang berbeda.HANYA DI MIENER.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ route('register') }}" class="hero-primary-btn">
+                    Register Akun
+                </a>
+
+              <a href="/login" class="hero-secondary-btn">
+    Masuk
+</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
 </div>
 
-<div id="fitur" class="max-w-7xl mx-auto px-6 py-12">
-  <h2 class="text-2xl font-bold text-gray-900 mb-6">Fitur Utama</h2>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-    <div class="p-5 bg-white rounded-xl border shadow-sm hover:shadow-md transition"><div class="text-sm font-semibold text-gray-900">1. Mobile Responsive & PWA</div><div class="text-gray-600 text-sm mt-1">Akses cepat, dukungan offline-ready.</div></div>
-    <div class="p-5 bg-white rounded-xl border shadow-sm hover:shadow-md transition"><div class="text-sm font-semibold text-gray-900">2. Payment Methods</div><div class="text-gray-600 text-sm mt-1">QRIS, E-wallet, dan Transfer Bank.</div></div>
-    <div class="p-5 bg-white rounded-xl border shadow-sm hover:shadow-md transition"><div class="text-sm font-semibold text-gray-900">3. Multi-Store Management</div><div class="text-gray-600 text-sm mt-1">Kelola cabang dalam satu dashboard.</div></div>
-    <div class="p-5 bg-white rounded-xl border shadow-sm hover:shadow-md transition"><div class="text-sm font-semibold text-gray-900">4. Customer CRM</div><div class="text-gray-600 text-sm mt-1">Riwayat transaksi dan segmentasi.</div></div>
-    <div class="p-5 bg-white rounded-xl border shadow-sm hover:shadow-md transition"><div class="text-sm font-semibold text-gray-900">5. Inventory & Barcode</div><div class="text-gray-600 text-sm mt-1">Stok, SKU, barcode & peringatan.</div></div>
-    <div class="p-5 bg-white rounded-xl border shadow-sm hover:shadow-md transition"><div class="text-sm font-semibold text-gray-900">6. Promotions & Discounts</div><div class="text-gray-600 text-sm mt-1">Voucher, happy-hour, dan bundling.</div></div>
-    <div class="p-5 bg-white rounded-xl border shadow-sm hover:shadow-md transition"><div class="text-sm font-semibold text-gray-900">7. Analytics Dashboard</div><div class="text-gray-600 text-sm mt-1">Grafik penjualan real-time.</div></div>
-    <div class="p-5 bg-white rounded-xl border shadow-sm hover:shadow-md transition"><div class="text-sm font-semibold text-gray-900">8. Receipt System</div><div class="text-gray-600 text-sm mt-1">Nota digital & kirim WhatsApp.</div></div>
-    <div class="p-5 bg-white rounded-xl border shadow-sm hover:shadow-md transition"><div class="text-sm font-semibold text-gray-900">9. Integrations</div><div class="text-gray-600 text-sm mt-1">API & koneksi layanan pihak ketiga.</div></div>
-  </div>
-</div>
-@endsection
+</body>
+</html>

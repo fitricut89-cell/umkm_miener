@@ -16,12 +16,7 @@ class CategorySeeder extends Seeder
         $categories = [
             ['name' => 'Makanan'],
             ['name' => 'Minuman'],
-            ['name' => 'Snack'],
-            ['name' => 'Rokok'],
-            ['name' => 'Kebutuhan Rumah Tangga'],
-            ['name' => 'Elektronik'],
-            ['name' => 'Pakaian'],
-            ['name' => 'Obat-obatan'],
+            ['name' => 'Toping'],
         ];
 
         foreach ($categories as $category) {

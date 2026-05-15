@@ -8,17 +8,14 @@
             <h1 class="text-2xl font-bold text-gray-900">POS / Kasir</h1>
             <p class="text-gray-600">Pilih produk dan proses transaksi</p>
         </div>
-
+        
         <!-- Search & Filter -->
         <div class="bg-white shadow rounded-lg p-4 mb-6">
             <div class="flex flex-col sm:flex-row gap-4">
-                <input type="text" placeholder="Cari nama atau SKU produk..." x-model.debounce.300ms="search"
+                <input type="text" placeholder="Cari nama produk..." x-model.debounce.300ms="search"
                     @input="searchProducts()"
                     class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
 
-                <input type="text" placeholder="Scan / ketik barcode SKU lalu Enter"
-                    @keydown.enter.prevent="addBySku($event.target.value); $event.target.value='';"
-                    class="flex-1 px-3 py-2 border border-indigo-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 order-first sm:order-none">
 
                 <select x-model="category" @change="searchProducts()"
                     class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
@@ -38,7 +35,6 @@
                         <div class="border rounded-lg p-3 hover:shadow-sm"
                             :class="{ 'border-red-300': p.stock <= 5, 'opacity-60 pointer-events-none': p.stock === 0 }">
                             <div class="font-medium text-gray-900" x-text="p.name"></div>
-                            <div class="text-sm text-gray-500" x-text="p.sku"></div>
                             <div class="mt-1 text-indigo-700 font-semibold" x-text="formatCurrency(p.sell_price)"></div>
                             <div class="text-xs mt-1"
                                 :class="p.stock === 0 ? 'text-red-600' : (p.stock <= 5 ? 'text-orange-600' : 'text-gray-500')">
@@ -66,10 +62,7 @@
                     <template x-for="(item, idx) in cart" :key="item.product_id">
                         <div class="border rounded p-3">
                             <div class="flex justify-between">
-                                <div>
-                                    <div class="font-medium" x-text="item.name"></div>
-                                    <div class="text-xs text-gray-500" x-text="item.sku"></div>
-                                </div>
+                             
                                 <button class="text-red-600 text-sm" @click="removeItem(idx)">Hapus</button>
                             </div>
                             <div class="mt-2 flex items-center justify-between">
@@ -104,18 +97,9 @@
                         <span class="font-medium">Metode:</span>
                         <label class="inline-flex items-center gap-1"><input type="radio" name="payment_method"
                                 value="cash" x-model="payment_method"> <span>Cash</span></label>
-                        <label class="inline-flex items-center gap-1"><input type="radio" name="payment_method"
-                                value="midtrans" x-model="payment_method"> <span>Midtrans</span></label>
-                        <label class="inline-flex items-center gap-1"><input type="radio" name="payment_method"
-                                value="split" x-model="payment_method"> <span>Split</span></label>
+                       
                     </div>
-                    <div x-show="payment_method==='split'" class="mt-2 flex items-center gap-2 text-sm">
-                        <label class="text-slate-700">Cash:</label>
-                        <input name="split_cash_amount" x-model.number="split_cash_amount" type="number" min="0"
-                            step="0.01" class="w-36 px-2 py-1 border rounded text-right" placeholder="0" />
-                        <span class="text-xs text-slate-500">Sisa via Midtrans: <strong
-                                x-text="formatCurrency(Math.max(0, (grand_total||0) - (split_cash_amount||0)))"></strong></span>
-                    </div>
+                   
                     <div class="mt-2 flex items-center gap-2 text-sm">
                         <label class="text-slate-700">Kupon:</label>
                         <input id="coupon" type="text" class="w-36 px-2 py-1 border rounded"
@@ -123,23 +107,7 @@
                         <button type="button" class="px-2 py-1 border rounded" @click="applyPromos()">Terapkan
                             Promo</button>
                     </div>
-                    <div class="flex justify-between text-lg font-bold border-t pt-2">
-                        <span>Total (dibayar)</span>
-                        <span
-                            x-text="formatCurrency(payment_method==='split' ? Math.max(0, (grand_total||0) - (split_cash_amount||0)) : grand_total)"></span>
-                    </div>
-                    <template x-if="payment_method==='split'">
-                        <div class="flex justify-between text-xs text-slate-500">
-                            <span>Ringkasan</span>
-                            <span>
-                                <span class="line-through mr-2" x-text="formatCurrency(grand_total)"></span>
-                                <span>= Cash </span><span
-                                    x-text="formatCurrency(Math.min(split_cash_amount||0, grand_total||0))"></span>
-                                <span> + Midtrans </span><span
-                                    x-text="formatCurrency(Math.max(0, (grand_total||0) - (split_cash_amount||0)))"></span>
-                            </span>
-                        </div>
-                    </template>
+                    
                 </div>
 
                 <form id="checkoutForm" action="{{ route('pos.checkout') }}" method="POST"
@@ -165,7 +133,6 @@
             ->map(function ($p) {
                 return [
                     'id' => $p->id,
-                    'sku' => $p->sku,
                     'name' => $p->name,
                     'sell_price' => (float) $p->sell_price,
                     'stock' => (int) $p->stock,
@@ -174,12 +141,6 @@
             ->values();
     @endphp
 
-    @php
-        $snapBase = config('midtrans.is_production')
-            ? 'https://app.midtrans.com/snap/snap.js'
-            : 'https://app.sandbox.midtrans.com/snap/snap.js';
-        $snapClientKey = config('midtrans.client_key');
-    @endphp
 
     @if (!empty($snapClientKey))
         <script src="{{ $snapBase }}" data-client-key="{{ $snapClientKey }}"></script>
@@ -197,7 +158,6 @@
                 tax_total: 0,
                 grand_total: 0,
                 payment_method: 'cash',
-                split_cash_amount: 0,
 
                 initProducts() {
                     this.recalc();
@@ -220,7 +180,6 @@
                         const data = await res.json();
                         this.products = data.map(p => ({
                             id: p.id,
-                            sku: p.sku,
                             name: p.name,
                             sell_price: parseFloat(p.sell_price),
                             stock: parseInt(p.stock, 10)
@@ -242,7 +201,6 @@
                     } else {
                         this.cart.push({
                             product_id: p.id,
-                            sku: p.sku,
                             name: p.name,
                             qty: 1,
                             price: p.sell_price,

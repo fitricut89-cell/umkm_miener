@@ -18,6 +18,7 @@ class PromotionsController extends Controller
     public function create()
     {
         $products = Product::orderBy('name')->limit(100)->get();
+
         return view('promotions.create', compact('products'));
     }
 
@@ -32,25 +33,33 @@ class PromotionsController extends Controller
         ]);
 
         $configRaw = $request->input('config');
+
         if (is_string($configRaw) && trim($configRaw) !== '') {
             $decoded = json_decode($configRaw, true);
+
             if (json_last_error() !== JSON_ERROR_NONE) {
-                return back()->withErrors(['config' => 'Config harus berupa JSON valid'])->withInput();
+                return back()
+                    ->withErrors(['config' => 'Config harus berupa JSON valid'])
+                    ->withInput();
             }
+
             $validated['config'] = $decoded;
         } elseif (is_array($configRaw)) {
             $validated['config'] = $configRaw;
         }
 
         $validated['active'] = true;
+
         Promotion::create($validated);
 
-        return back()->with('success', 'Promo dibuat.');
+        return redirect()->route('promotions.index')
+            ->with('success', 'Promo dibuat.');
     }
 
     public function edit(Promotion $promotion)
     {
         $products = Product::orderBy('name')->limit(100)->get();
+
         return view('promotions.edit', compact('promotion', 'products'));
     }
 
@@ -65,11 +74,16 @@ class PromotionsController extends Controller
         ]);
 
         $configRaw = $request->input('config');
+
         if (is_string($configRaw) && trim($configRaw) !== '') {
             $decoded = json_decode($configRaw, true);
+
             if (json_last_error() !== JSON_ERROR_NONE) {
-                return back()->withErrors(['config' => 'Config harus berupa JSON valid'])->withInput();
+                return back()
+                    ->withErrors(['config' => 'Config harus berupa JSON valid'])
+                    ->withInput();
             }
+
             $validated['config'] = $decoded;
         } elseif (is_array($configRaw)) {
             $validated['config'] = $configRaw;
@@ -77,7 +91,8 @@ class PromotionsController extends Controller
 
         $promotion->update($validated);
 
-        return back()->with('success', 'Promo diperbarui.');
+        return redirect()->route('promotions.index')
+            ->with('success', 'Promo diperbarui.');
     }
 
     public function toggle(Promotion $promotion)
@@ -99,6 +114,7 @@ class PromotionsController extends Controller
     {
         $cart = (array) $request->input('cart', []);
         $coupon = $request->input('coupon');
+
         $result = \App\Services\PromotionEngine::apply($cart, $coupon);
 
         return response()->json($result);

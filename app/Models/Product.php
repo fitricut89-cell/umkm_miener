@@ -11,18 +11,15 @@ class Product extends Model
 
     protected $fillable = [
         'category_id',
-        'sku',
+        'toping',
         'name',
-        'buy_price',
         'sell_price',
         'stock',
-        'is_active',
+        'image'
     ];
 
     protected $casts = [
-        'buy_price' => 'decimal:2',
         'sell_price' => 'decimal:2',
-        'is_active' => 'boolean',
     ];
 
     public function category()
@@ -35,19 +32,9 @@ class Product extends Model
         return $this->hasMany(SaleItem::class);
     }
 
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true);
-    }
-
     public function scopeInStock($query)
     {
         return $query->where('stock', '>', 0);
-    }
-
-    public function getFormattedBuyPriceAttribute()
-    {
-        return 'Rp ' . number_format($this->buy_price, 0, ',', '.');
     }
 
     public function getFormattedSellPriceAttribute()

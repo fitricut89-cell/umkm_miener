@@ -11,15 +11,12 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
         
-        // Get basic statistics
+        // Statistik utama saja
         $totalProducts = \App\Models\Product::count();
         $totalSales = \App\Models\Sale::count();
         $totalRevenue = \App\Models\Sale::sum('grand_total');
-        $lowStockProducts = \App\Models\Product::where('stock', '<=', 5)->where('is_active', true)->count();
-        $outOfStock = \App\Models\Product::where('stock', '=', 0)->where('is_active', true)->count();
-        $criticalProducts = \App\Models\Product::where('stock', '<=', 5)->where('is_active', true)->orderBy('stock')->limit(5)->get();
         
-        // Get recent sales
+        // Recent sales
         $recentSales = \App\Models\Sale::with('user')
             ->orderBy('created_at', 'desc')
             ->limit(5)
@@ -29,10 +26,7 @@ class DashboardController extends Controller
             'user',
             'totalProducts', 
             'totalSales', 
-            'totalRevenue', 
-            'lowStockProducts',
-            'outOfStock',
-            'criticalProducts',
+            'totalRevenue',
             'recentSales'
         ));
     }
